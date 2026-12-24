@@ -19,7 +19,8 @@
         "maker": {
           "enum": [
             "apple",
-            "amazon"
+            "amazon",
+            "samsung"
           ],
           "description": "Who made the device; apple when not given. The Apple-only fields (Apple product types, A-numbers, a firmware recipe from Apple's IPSW) apply to Apple's devices."
         },
@@ -109,7 +110,7 @@
               "model_numbers": {
                 "minItems": 1,
                 "items": {
-                  "pattern": "^[A-Z0-9]{4,12}$"
+                  "pattern": "^[A-Z0-9][A-Z0-9-]{3,14}$"
                 }
               }
             }

@@ -171,6 +171,34 @@ is missing or empty.
   the screen up, instead of a black screen until the desktop starts. Every
   boot entry's initrd now carries the splash (`splash.initrd`); boards whose
   loader paints it (m1n1) are unchanged.
+- One kernel build for the 32-bit boards a plain zImage boots: the platform
+  `mediatek-armv7` is now `generic-armv7` and carries the Fire TV Stick (`tank`)
+  and the Galaxy S5 (`klte`) together, from one configuration
+  (`orchard_armv7_defconfig`). Its packages are `linux-orchard-generic-armv7`;
+  a Fire TV Stick installed before needs one new install. A platform's `dtbs`
+  may name several directories. The Galaxy S5 runs Linux 7.4 with it: Omarchy A
+  from its internal storage with the GPU desktop, touch, Wi-Fi, USB network,
+  sleep and wake.
+
+- Galaxy S5 (`klte`): lk2nd no longer goes on by hand with Heimdall. Its
+  chip names a pinned lk2nd build (`[lk2nd]` in `chips/msm8974pro.toml`,
+  lk2nd 23.1, by URL, size and hash; schema in `chip.schema.json`), which
+  Orchard's tools put into the BOOT partition from Samsung's download mode
+  before the lk2nd route starts the phone (docs/bring-up/klte.md). Every
+  MSM8974 board gets the same build.
+
+- Galaxy S5 (`klte`) and Fire TV Stick (`tank`): installed systems get the
+  Wi-Fi firmware their chips load (BCM4354 firmware and CLM blob, BCM43569)
+  and the S5's Adreno 330 GPU microcode, from linux-firmware, pinned by
+  commit and hash, with their licences. A platform names what its boards
+  need in `platforms/<platform>.toml` (`[firmware] public`); the Omarchy A
+  roots carry no linux-firmware package, so the platform layer brings it.
+
+- Galaxy S5 (`klte`): its Wi-Fi NVRAM and Bluetooth patch come from
+  Samsung's own firmware server, pinned by firmware version and hash, like
+  Apple's restore images: recipes can name a Samsung firmware (`samsung`,
+  docs/firmware-recipes.md), and each file is decoded from about 1 MB of the
+  2 GB system package instead of the whole of it.
 
 - Fire TV Stick (2nd generation, `tank`): Orchard's first board that isn't
   Apple's (MediaTek MT8127). Orchard builds its kernel (`mediatek-armv7`),
