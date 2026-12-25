@@ -155,6 +155,16 @@ is missing or empty.
 - USB networking and SSH come back after unplugging and replugging the
   cable, without a reboot: the system binds the USB gadget again to the
   controller the kernel brings back on the next plug.
+- iPhone XS can use a USB keyboard through an externally powered Lightning
+  Camera Adapter, tested from RAM. As on the XR, the port switches to host
+  mode by itself when the adapter is plugged in. The bring-up guide records
+  the keyboard test and recovery steps. XS Max remains untested.
+- iPhone XR can use USB devices through a Lightning Camera Adapter without
+  external power, and RODE's Lightning audio lead. The port switches to host
+  mode when one is plugged in and back when it is unplugged; the phone does
+  not sleep in between. Computer cables work as before. Tested from RAM with
+  the driver loaded by hand; loading at boot, a powered adapter and writing to
+  storage are untested.
 - iPad 6 and 7 (J71b, J72b, J171, J172): an ALSA profile for the headphone
   jack's microphone. PipeWire gets a headset microphone source on the jack,
   with the codec's +20 dB boost and +12 dB volume, because its default gain
